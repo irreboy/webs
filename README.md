@@ -16,3 +16,6 @@ Todas las marcas y datos son ficticios.
 
 ## Publicar con GitHub Pages
 Repo → Settings → Pages → Source: `main` / root. Quedará en `https://irreboy.github.io/webs/` y cada demo en `/webs/<carpeta>/`.
+
+## Animación
+GSAP + ScrollTrigger + SplitText compartidos en `vendor/` (rutas `../vendor/`). Todas las demos respetan `prefers-reduced-motion`.

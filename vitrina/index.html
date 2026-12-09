@@ -23,7 +23,7 @@ header nav{display:flex;gap:26px;margin-left:auto;font-size:.92rem}header nav a{
 .it img{display:block;width:100%;height:auto;transition:transform .9s cubic-bezier(.2,.8,.2,1)}.it:hover img{transform:scale(1.05)}.it .ph{overflow:hidden}
 .it .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px 16px}.nm b{font:500 1.2rem var(--serif);letter-spacing:-.01em}.nm span{font-size:.9rem;color:var(--m);white-space:nowrap}.nm small{display:block;font-size:.76rem;color:var(--m);margin-top:2px}
 .it .vm{position:absolute;right:12px;top:12px;background:#fffd;border-radius:99px;padding:6px 13px;font-size:.76rem;font-weight:600;opacity:0;transform:translateY(-6px);transition:.35s}.it:hover .vm{opacity:1;transform:none}
-.it.hide{display:none}
+.it.hide{display:none}.lens{position:fixed;left:0;top:0;width:140px;height:140px;border-radius:50%;border:3px solid #f6f1e8;box-shadow:0 18px 40px #2a1a0c66,inset 0 0 0 1px #0002;background-repeat:no-repeat;pointer-events:none;z-index:70;opacity:0;scale:.6;transition:opacity .25s,scale .35s cubic-bezier(.2,.9,.3,1.3)}.lens.on{opacity:1;scale:1}.lens::after{content:"veta";position:absolute;left:50%;bottom:-22px;translate:-50% 0;font:600 .62rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--paper);padding:2px 8px;border-radius:99px}
 .taller{padding:9vh 5vw;background:var(--ink);color:#efe7d9}.taller .hd{display:flex;gap:30px;align-items:end;flex-wrap:wrap;margin-bottom:40px}.taller h2{font:300 clamp(2rem,4.6vw,4rem)/1 var(--serif);letter-spacing:-.03em;max-width:16ch}.taller h2 em{color:#e9a273}.taller .hd p{max-width:42ch;color:#b9ad9b;margin-left:auto}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}.st figure{margin:0 0 18px;border-radius:16px;overflow:hidden;aspect-ratio:4/3}.st img{width:100%;height:100%;object-fit:cover;transition:transform .9s}.st:hover img{transform:scale(1.06)}.st b{font:300 2.8rem/1 var(--serif);color:#e9a273}.st h3{font:500 1.35rem var(--serif);margin:6px 0 6px}.st p{color:#b9ad9b;font-size:.95rem;max-width:36ch}
 .quote{position:relative;isolation:isolate;padding:11vh 5vw;color:#fff;overflow:hidden}.quote::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#1b140eee 0%,#1b140ebb 55%,#1b140e66 100%),url(img/virutas.webp) center/cover}
@@ -48,6 +48,7 @@ footer{padding:5vh 5vw 12vh;display:flex;justify-content:space-between;flex-wrap
 <form class="qf" id="qf"><label>Tu nombre<input id="qn" required placeholder="Ana Rojas"></label><label>Pieza<select id="qp"></select></label><label>Comentarios<textarea id="qm" placeholder="Medidas, color, lugar donde irá…"></textarea></label><button>Enviar por WhatsApp</button></form></div></section>
 <footer><span>© Taller Almendro · marca ficticia para demostración</span><span>Fotografías: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> · Hecho por <a href="https://github.com/irreboy">irreboy</a></span></footer>
 <div class="md" id="md"><div class="box" id="box"></div></div><div class="toast" id="toast" role="status"></div>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/SplitText.min.js"></script>
 <script>
 const I=[
 ['Lámpara Faro','Iluminación',89000,'faro','Nogal y latón','38 cm',1],
@@ -62,7 +63,11 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],clp
 $('#f').innerHTML=cats.map((c,k)=>`<button class="${k?'':'on'}">${c}</button>`).join('');
 $('#qp').innerHTML='<option>Aún no sé, quiero ideas</option>'+I.map(i=>`<option>${i[0]}</option>`).join('');
 $('#m').innerHTML=I.map((i,k)=>`<article class="it" data-k="${k}" data-c="${i[1]}"><div class="ph"><img src="img/${i[3]}.webp" alt="${i[0]}" loading="lazy" style="aspect-ratio:${i[6]===1.5?'2/3':i[6]===1.33?'3/4':i[6]===1.25?'4/5':i[6]===.67?'3/2':'1'}"></div><span class="vm">Ver ficha</span><div class="nm"><div><b>${i[0]}</b><small>${i[1]} · ${i[4]}</small></div><span>${clp(i[2])}</span></div></article>`).join('');
-$('#f').onclick=e=>{if(e.target.tagName!='BUTTON')return;$$('#f button').forEach(b=>b.classList.toggle('on',b===e.target));$$('.it').forEach(it=>it.classList.toggle('hide',e.target.textContent!='Todo'&&it.dataset.c!=e.target.textContent))};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HV=matchMedia('(hover:hover) and (pointer:fine)').matches;
+$('#f').onclick=e=>{if(e.target.tagName!='BUTTON')return;$$('#f button').forEach(b=>b.classList.toggle('on',b===e.target));const all=$$('.it'),was=all.filter(i=>!i.classList.contains('hide')),r0=new Map(was.map(i=>[i,i.getBoundingClientRect()]));
+ all.forEach(it=>it.classList.toggle('hide',e.target.textContent!='Todo'&&it.dataset.c!=e.target.textContent));if(RM)return;
+ /* FLIP: las piezas que quedan se deslizan a su nueva posición; las nuevas entran con escala */
+ all.filter(i=>!i.classList.contains('hide')).forEach((it,k)=>{const o=r0.get(it);gsap.killTweensOf(it);if(o){const n=it.getBoundingClientRect();gsap.fromTo(it,{x:o.left-n.left,y:o.top-n.top},{x:0,y:0,duration:.75,ease:'power3.inOut',clearProps:'transform'})}else{if(window.gsap&&!it._ok){gsap.set(it.querySelector('.ph'),{clipPath:'none'});gsap.set(it.querySelector('.nm'),{opacity:1,y:0})}gsap.fromTo(it,{opacity:0,scale:.92,y:30},{opacity:1,scale:1,y:0,duration:.7,delay:.12+k*.05,ease:'power3.out',clearProps:'transform,opacity'})}});window.ScrollTrigger&&setTimeout(()=>ScrollTrigger.refresh(),900)};
 const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
 $('#m').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const i=I[it.dataset.k];let fin='Aceite natural';
@@ -72,4 +77,18 @@ $('#op').onclick=e=>{if(e.target.tagName!='BUTTON')return;$$('#op button').forEa
 $('#x').onclick=close;$('#md').classList.add('on')};
 function close(){$('#md').classList.remove('on')}$('#md').onclick=e=>{if(e.target.id=='md')close()};addEventListener('keydown',e=>e.key=='Escape'&&close());
 $('#qf').onsubmit=e=>{e.preventDefault();window.open(wa(`Hola, soy ${$('#qn').value}. Quiero cotizar: ${$('#qp').value}. ${$('#qm').value}`),'_blank','noopener');toast('Abriendo WhatsApp (demo)');};
+/* ---- animación: titular por líneas, revelado tipo cepillado, lupa de veta ---- */
+(function(){if(RM||!window.gsap)return;gsap.registerPlugin(ScrollTrigger,SplitText);
+ SplitText.create('.hero h1',{type:'lines',mask:'lines',autoSplit:true,onSplit(self){return gsap.from(self.lines,{yPercent:115,duration:1.15,stagger:.14,ease:'power4.out',delay:.15})}});
+ gsap.from('.hero p,.hero .row,.facts',{y:24,opacity:0,duration:.8,stagger:.12,ease:'power3.out',delay:.7});
+ gsap.from('.hph .big',{clipPath:'inset(100% 0 0 0)',duration:1.4,ease:'power4.inOut',delay:.2});gsap.from('.hph .inset,.hph .tag',{scale:.7,opacity:0,duration:.8,stagger:.2,ease:'back.out(1.6)',delay:1.2});
+ gsap.set('.it .ph',{clipPath:'inset(0 0 100% 0)'});gsap.set('.it .nm',{opacity:0,y:14});
+ ScrollTrigger.batch('.it',{start:'top 92%',once:true,onEnter:b=>b.forEach((it,i)=>{const img=it.querySelector('img');gsap.timeline({delay:i*.12}).to(it.querySelector('.ph'),{clipPath:'inset(0 0 0% 0)',duration:1.1,ease:'power4.inOut'}).fromTo(img,{scale:1.4,yPercent:6},{scale:1,yPercent:0,duration:1.5,ease:'power3.out',clearProps:'transform'},0).to(it.querySelector('.nm'),{opacity:1,y:0,duration:.6,ease:'power2.out',clearProps:'transform'},.55)})});
+ gsap.utils.toArray('.st').forEach((st,i)=>{gsap.from(st.querySelector('figure'),{clipPath:'inset(0 100% 0 0)',duration:1.1,ease:'power4.inOut',scrollTrigger:{trigger:st,start:'top 82%',once:true}});gsap.from(st.querySelector('figure img'),{scale:1.3,duration:1.6,ease:'power3.out',scrollTrigger:{trigger:st,start:'top 82%',once:true}});gsap.from(st.querySelectorAll('b,h3,p'),{y:26,opacity:0,stagger:.1,duration:.8,ease:'power3.out',scrollTrigger:{trigger:st,start:'top 78%',once:true}})});
+gsap.from('.quote .in>*',{y:40,opacity:0,stagger:.2,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.quote',start:'top 70%',once:true}});
+ gsap.to('.hph .big img',{yPercent:-6,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+ if(HV){const L=document.createElement('div');L.className='lens';document.body.append(L);const lx=gsap.quickTo(L,'x',{duration:.18,ease:'power3'}),ly=gsap.quickTo(L,'y',{duration:.18,ease:'power3'});
+  document.getElementById('m').addEventListener('pointermove',e=>{const ph=e.target.closest('.ph');if(!ph){L.classList.remove('on');return}const im=ph.querySelector('img'),r=im.getBoundingClientRect(),z=2.6,px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;L.style.backgroundImage=`url(${im.currentSrc||im.src})`;L.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;L.style.backgroundPosition=`${-(px*r.width*z-70)}px ${-(py*r.height*z-70)}px`;lx(e.clientX-70);ly(e.clientY-70);L.classList.add('on')});
+  document.getElementById('m').addEventListener('pointerleave',()=>L.classList.remove('on'))}
+})();
 </script><a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body></html>
