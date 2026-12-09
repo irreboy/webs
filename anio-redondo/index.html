@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Año Redondo — un año de fiestas, visto desde el sur</title>
+<meta name="description" content="Verano, Pascua, solsticio, Halloween y Navidad contados desde el hemisferio sur, donde la Navidad es con calor. Una landing de motion con objetos 3D.">
+<link rel="preload" href="fonts/bagel-fat-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+
+<div class="loader" aria-hidden="true">
+  <div class="loader-month display" id="loadMonth">ENE</div>
+  <div class="loader-bar"><i></i></div>
+  <p class="hand">pasando las hojas del calendario…</p>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><i></i></div>
+
+<header class="nav">
+  <a href="#year" class="brand display" data-label="Inicio">Año<br>Redondo</a>
+  <div class="next" id="next" aria-live="polite"><b id="nextN">–</b><span id="nextT">días para…</span></div>
+  <nav aria-label="Principal">
+    <a href="#calendario">Calendario</a>
+    <a href="#pegatinas">Pegatinas</a>
+  </nav>
+</header>
+
+<main>
+<!-- ESCENARIO: el año que pasa -->
+<section class="year" id="year">
+  <div class="stage" id="stage">
+    <div class="bgs" id="bgs" aria-hidden="true"></div>
+    <div class="titles" id="titles" aria-hidden="true"></div>
+    <canvas id="gl" aria-label="Objeto 3D de la festividad actual" role="img"></canvas>
+    <div class="fallback" id="fallback" aria-hidden="true"></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <div class="hud-top">
+      <p class="eyebrow hand">Calendario del hemisferio sur</p>
+      <h1>Un año de fiestas, <em>visto desde el sur</em>.</h1>
+    </div>
+    <div class="hud-world" id="hudWorld" aria-live="polite">
+      <span class="season hand" id="hudSeason">verano</span>
+      <span class="kick" id="hudKick">21 dic → 20 mar</span>
+    </div>
+
+    <div class="cards" id="cards"></div>
+
+    <aside class="months" id="months" aria-hidden="true"></aside>
+    <nav class="tl" id="tl" aria-label="Festividades"></nav>
+    <p class="hint hand" id="hint">desliza: el año empieza ↓</p>
+  </div>
+</section>
+
+<!-- CALENDARIO -->
+<section class="cal" id="calendario">
+  <div class="cal-head">
+    <p class="hand">Marca la fecha</p>
+    <h2 class="display">Lo que<br>viene</h2>
+  </div>
+  <div class="cal-count">
+    <span class="display" id="calDays">0</span>
+    <p><b id="calName">…</b><br><span id="calDate"></span></p>
+  </div>
+  <ol class="cal-list" id="calList"></ol>
+  <button class="btn-ics" id="ics" data-label="Descargar"><span>Agregar las 5 fechas a mi calendario</span><i>.ics ↓</i></button>
+</section>
+
+<!-- PEGATINAS -->
+<section class="stk" id="pegatinas">
+  <div class="stk-head">
+    <p class="hand">Hazlo tuyo</p>
+    <h2 class="display">Pega<br>tu año</h2>
+    <p class="stk-help">Toca una pegatina para pegarla. Arrástrala y lánzala. Doble clic para quitarla.</p>
+    <div class="stk-pal" id="stkPal"></div>
+    <button class="btn-clear" id="stkClear">Limpiar tablero</button>
+  </div>
+  <div class="board" id="board" aria-label="Tablero de pegatinas"><span class="board-ghost display" aria-hidden="true">mi año</span></div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-marq" aria-hidden="true"><div class="foot-track display"></div></div>
+  <h2 class="display" id="footBig">El año vuelve a empezar.</h2>
+  <button class="btn-up" id="up" data-label="Subir">Volver a enero ↑</button>
+  <p class="foot-meta">GSAP 3.15 (ScrollTrigger, SplitText, Scramble, Draggable, Inertia, MotionPath) · Lenis · three.js con toon shading y contorno de tinta · objetos 3D procedurales propios · fechas calculadas en tu navegador, incluida la Pascua.</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script type="module" src="main.js"></script>
+<a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:9999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body>
+</html>

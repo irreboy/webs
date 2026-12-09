@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taller Almendro · vitrina (demo)</title>
+<style>
+:root{--bg:#ece6dc;--ink:#231f1a;--m:#7a7064;--a:#b4532a}*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:28px 5vw;display:flex;align-items:baseline;gap:20px;border-bottom:1px solid #d6cdbf}header b{font:800 1.6rem Georgia,serif;letter-spacing:-.02em}header span{color:var(--m);font-size:.9rem}header a{margin-left:auto;color:inherit;font-size:.9rem}
+.top{padding:6vh 5vw 3vh}.top h1{font:800 clamp(2.6rem,6.5vw,6rem)/.95 Georgia,serif;letter-spacing:-.03em;max-width:16ch}.top h1 em{color:var(--a)}
+.f{display:flex;gap:8px;flex-wrap:wrap;padding:0 5vw 24px}.f button{border:1px solid #cfc5b4;background:none;padding:8px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:.85rem;transition:.25s}.f button.on,.f button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.m{columns:3 280px;column-gap:18px;padding:0 5vw 10vh}.it{break-inside:avoid;margin-bottom:18px;border-radius:18px;overflow:hidden;cursor:pointer;position:relative;transition:transform .4s,opacity .4s}.it:hover{transform:scale(1.02)}.it .sv{display:grid;place-items:center}.it .sv svg{width:55%}
+.it .cap{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,#000a);color:#fff;transform:translateY(60%);opacity:0;transition:.4s}.it:hover .cap{transform:none;opacity:1}.cap b{display:block;font:700 1.1rem Georgia,serif}
+.it.hide{display:none}
+.md{position:fixed;inset:0;z-index:50;background:#000a;display:none;place-items:center;padding:20px}.md.on{display:grid}.box{background:#f6f1e8;border-radius:22px;max-width:860px;width:100%;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}@keyframes pop{from{transform:scale(.9);opacity:0}}
+.box .sv{display:grid;place-items:center;min-height:340px}.box .sv svg{width:60%}.box .tx{padding:34px;display:flex;flex-direction:column;gap:10px}.tx h2{font:800 2rem Georgia,serif}.tx .pr{font:800 1.6rem Georgia,serif;color:var(--a)}.tx dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;color:var(--m);font-size:.9rem;margin:8px 0}.tx dd{color:var(--ink)}
+.tx a,.tx button{margin-top:auto;border:0;background:var(--ink);color:#fff;padding:14px;border-radius:99px;text-align:center;text-decoration:none;font-weight:600;cursor:pointer}.x{position:absolute;right:24px;top:18px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+@media(max-width:700px){.box{grid-template-columns:1fr}.box .sv{min-height:200px}}
+</style></head><body>
+<header><b>Taller Almendro</b><span>Muebles y objetos en madera · Santiago</span><a href="#">Cotizar →</a></header>
+<section class="top"><h1>Objetos hechos <em>para quedarse.</em></h1></section>
+<div class="f" id="f"></div><div class="m" id="m"></div>
+<div class="md" id="md"><button class="x" id="x">×</button><div class="box" id="box"></div></div>
+<script>
+const I=[
+['Lámpara Faro','Iluminación',89000,'#e9d5b0','<circle cx="60" cy="40" r="26" fill="#b4532a"/><rect x="56" y="62" width="8" height="56" fill="#231f1a"/><rect x="38" y="116" width="44" height="6" rx="3" fill="#231f1a"/>','Nogal y latón','38 cm'],
+['Silla Brote','Sillas',129000,'#d7dfd0','<path d="M34 20h52v50H34z" fill="#5d6b4e"/><rect x="30" y="70" width="60" height="10" fill="#8a5a1f"/><rect x="36" y="80" width="6" height="40" fill="#231f1a"/><rect x="78" y="80" width="6" height="40" fill="#231f1a"/>','Roble y cuerda','82 cm'],
+['Mesa Ola','Mesas',349000,'#e5d2c2','<ellipse cx="60" cy="50" rx="50" ry="16" fill="#8a5a1f"/><rect x="54" y="56" width="12" height="54" fill="#231f1a"/><rect x="30" y="108" width="60" height="8" rx="4" fill="#231f1a"/>','Raulí macizo','Ø 120 cm'],
+['Repisa Ladrillo','Almacenaje',74000,'#d9d4e0','<rect x="14" y="30" width="92" height="10" fill="#4d4570"/><rect x="14" y="62" width="92" height="10" fill="#4d4570"/><rect x="14" y="94" width="92" height="10" fill="#4d4570"/><rect x="22" y="20" width="10" height="10" fill="#b4532a"/><rect x="60" y="52" width="14" height="10" fill="#b4532a"/>','Pino cepillado','90 cm'],
+['Taburete Luna','Sillas',69000,'#efd9c4','<ellipse cx="60" cy="44" rx="30" ry="9" fill="#b4532a"/><rect x="44" y="50" width="6" height="58" fill="#231f1a" transform="rotate(8 47 80)"/><rect x="70" y="50" width="6" height="58" fill="#231f1a" transform="rotate(-8 73 80)"/>','Lenga','46 cm'],
+['Espejo Arco','Decoración',99000,'#dde3e6','<path d="M30 110V50a30 30 0 0 1 60 0v60z" fill="#aab8bf" stroke="#231f1a" stroke-width="5"/>','Fresno y vidrio','120 cm'],
+['Bandeja Duna','Decoración',34000,'#eadcc0','<ellipse cx="60" cy="70" rx="48" ry="16" fill="#8a5a1f"/><ellipse cx="60" cy="66" rx="40" ry="11" fill="#b27a35"/>','Nogal','42 cm'],
+['Velador Pliegue','Mesas',119000,'#e3d3d6','<rect x="30" y="34" width="60" height="8" fill="#7a2e3b"/><rect x="34" y="42" width="52" height="58" fill="#a8556a"/><rect x="40" y="100" width="6" height="16" fill="#231f1a"/><rect x="74" y="100" width="6" height="16" fill="#231f1a"/>','Cerezo','55 cm']];
+const $=s=>document.querySelector(s),cats=['Todo',...new Set(I.map(i=>i[1]))],sv=(i)=>`<svg viewBox="0 0 120 130">${i[4]}</svg>`;
+$('#f').innerHTML=cats.map((c,k)=>`<button class="${k?'':'on'}">${c}</button>`).join('');
+$('#m').innerHTML=I.map((i,k)=>`<div class="it" data-k="${k}" data-c="${i[1]}"><div class="sv" style="background:${i[3]};aspect-ratio:${[1,.9,1.1,.8,1,.7,1.2,.9][k]}">${sv(i)}</div><div class="cap"><b>${i[0]}</b>${i[1]} · $${i[2].toLocaleString('es-CL')}</div></div>`).join('');
+$('#f').onclick=e=>{if(e.target.tagName!='BUTTON')return;[...$('#f').children].forEach(b=>b.classList.toggle('on',b===e.target));document.querySelectorAll('.it').forEach(it=>it.classList.toggle('hide',e.target.textContent!='Todo'&&it.dataset.c!=e.target.textContent))};
+$('#m').onclick=e=>{const it=e.target.closest('.it');if(!it)return;const i=I[it.dataset.k];$('#box').innerHTML=`<div class="sv" style="background:${i[3]}">${sv(i)}</div><div class="tx"><small>${i[1]}</small><h2>${i[0]}</h2><div class="pr">$${i[2].toLocaleString('es-CL')}</div><dl><dt>Material</dt><dd>${i[5]}</dd><dt>Medida</dt><dd>${i[6]}</dd><dt>Plazo</dt><dd>3 a 4 semanas</dd></dl><a href="#" onclick="return false">Cotizar por WhatsApp</a></div>`;$('#md').classList.add('on')};
+$('#x').onclick=()=>$('#md').classList.remove('on');$('#md').onclick=e=>{if(e.target.id=='md')$('#md').classList.remove('on')};addEventListener('keydown',e=>e.key=='Escape'&&$('#md').classList.remove('on'));
+</script><a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body></html>

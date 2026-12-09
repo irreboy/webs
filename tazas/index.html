@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tazas — el museo portátil de lo que sostienes con las dos manos</title>
+<meta name="description" content="Una landing sobre tazas: anatomía, tipos, temperatura, un taller para diseñar la tuya y una mesa para lanzarlas.">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+
+<!-- Loader: la taza se llena -->
+<div class="loader" aria-hidden="true">
+  <div class="loader-cup"><i class="loader-liq"></i></div>
+  <div class="loader-num"><span id="loadNum">00</span><small>%</small></div>
+  <p class="mono">Calentando la cerámica…</p>
+</div>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav">
+  <a href="#top" class="logo" data-cursor="Inicio">Taza<sup>®</sup></a>
+  <nav aria-label="Principal">
+    <a href="#anatomia">Anatomía</a>
+    <a href="#tipos">Tipos</a>
+    <a href="#tiempo">Tiempo</a>
+    <a href="#taller">Taller</a>
+    <a href="#mesa">Mesa</a>
+  </nav>
+  <button class="bag" id="bag" aria-label="Carrito"><span>Pedido</span><b id="bagN">0</b></button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-blob" aria-hidden="true"></div>
+  <p class="eyebrow mono hero-eyebrow">Vol. 01 — Cerámica de uso diario</p>
+  <div class="hero-mug" id="heroMug" data-cursor="Clinc" aria-label="Taza interactiva"></div>
+  <h1 class="hero-word display" id="heroWord">Tazas</h1>
+
+  <div class="hero-left">
+    <p class="lede">Todo lo que pasa entre tus manos y el borde de una taza.</p>
+    <a href="#anatomia" class="cta" data-cursor="Bajar">Entrar al museo <span>↓</span></a>
+  </div>
+  <div class="hero-right">
+    <p class="mono">Ambiente</p>
+    <div class="swatches" id="heroSwatches" role="radiogroup" aria-label="Color del esmalte"></div>
+    <p class="mono hint">Gira la taza con el cursor · clic = brindis</p>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marq" aria-hidden="true">
+  <div class="marq-row r1"><div class="marq-track" data-words="Espresso ✺ Tazón ✺ Jarro ✺ Chawan ✺ Mate ✺ Cortado ✺ Moka ✺ Gaiwan ✺ "></div></div>
+  <div class="marq-row r2"><div class="marq-track" data-words="Cup ✺ Tasse ✺ Tazza ✺ Xícara ✺ Kopp ✺ 茶碗 ✺ Чашка ✺ فنجان ✺ "></div></div>
+</section>
+
+<!-- ANATOMÍA -->
+<section class="anat" id="anatomia" data-bg="#ebdfc7" data-fg="#1d130e">
+  <div class="anat-pin">
+    <div class="anat-head">
+      <p class="eyebrow mono">Capítulo 01</p>
+      <h2 class="display">Anatomía de<br><em>un abrazo</em></h2>
+    </div>
+    <div class="anat-stage" id="anatStage">
+      <svg class="anat-lines" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="anat-mug" id="anatMug"></div>
+      <div class="anat-labels"></div>
+    </div>
+    <div class="anat-cap">
+      <span class="anat-n mono" id="anatN">01 / 05</span>
+      <h3 class="display" id="anatT">Labio</h3>
+      <p id="anatP">Donde empieza todo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS (scroll horizontal) -->
+<section class="types" id="tipos" data-bg="#f1e8d8" data-fg="#1d130e">
+  <div class="types-pin">
+    <div class="types-head">
+      <p class="eyebrow mono">Capítulo 02</p>
+      <h2 class="display">Siete maneras de <em>sostener el calor</em></h2>
+    </div>
+    <div class="types-track" id="typesTrack"></div>
+    <div class="types-bar" aria-hidden="true"><i></i><span class="mono" id="typesCount">01 / 07</span></div>
+  </div>
+</section>
+
+<!-- TIEMPO -->
+<section class="temp" id="tiempo">
+  <div class="temp-pin" id="tempPin">
+    <div class="temp-mug" id="tempMug"></div>
+    <div class="temp-copy">
+      <p class="eyebrow mono">Capítulo 03 — Cronómetro de café</p>
+      <div class="temp-num display"><span id="deg">92</span><sup>°C</sup></div>
+      <h2 class="display" id="tempTitle">Quema.</h2>
+      <p id="tempText">Ni lo intentes todavía. El vapor aún escribe en el aire.</p>
+      <div class="thermo" aria-hidden="true"><i id="thermoFill"></i></div>
+      <p class="mono">minuto <b id="min">0</b> · sigue bajando ↓</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFIESTO + NÚMEROS -->
+<section class="facts" data-bg="#1d130e" data-fg="#f1e8d8">
+  <p class="manifesto display" id="manifesto">Una taza es la única arquitectura que cabe en una mano, aguanta el fuego y se hereda. Cada una guarda un hábito, una mañana, una conversación que no se terminó.</p>
+  <div class="nums">
+    <div class="num"><b class="display" data-to="20000">0</b><span class="mono">años · la cerámica más antigua conocida</span></div>
+    <div class="num"><b class="display" data-to="1300">0</b><span class="mono">°C · cocción típica de la porcelana</span></div>
+    <div class="num"><b class="display" data-to="2000">0</b><span class="mono">millones de cafés al día · estimación</span></div>
+  </div>
+</section>
+
+<!-- TALLER -->
+<section class="shop" id="taller" data-bg="#f1e8d8" data-fg="#1d130e">
+  <div class="shop-head">
+    <p class="eyebrow mono">Capítulo 04</p>
+    <h2 class="display">Taller:<br><em>diseña la tuya</em></h2>
+  </div>
+  <div class="shop-grid">
+    <div class="shop-stage" data-cursor="Tuya">
+      <div class="shop-disc"></div>
+      <div class="shop-mug" id="shopMug"></div>
+      <p class="shop-name display" id="shopName"></p>
+    </div>
+    <form class="shop-ctrl" onsubmit="return false">
+      <fieldset><legend class="mono">Forma</legend><div class="chips" id="ctrlType"></div></fieldset>
+      <fieldset><legend class="mono">Esmalte</legend><div class="swatches" id="ctrlGlaze"></div></fieldset>
+      <fieldset><legend class="mono">Decoración</legend><div class="chips" id="ctrlPat"></div></fieldset>
+      <fieldset><legend class="mono">Contenido</legend><div class="chips" id="ctrlLiq"></div></fieldset>
+      <fieldset><legend class="mono">Grabado</legend><input id="ctrlText" maxlength="12" placeholder="Tu nombre aquí" autocomplete="off"></fieldset>
+      <button class="buy" id="buy" type="button" data-cursor="Añadir"><span>Añadir al pedido</span><b id="price">24 €</b></button>
+    </form>
+  </div>
+</section>
+
+<!-- MESA -->
+<section class="mesa" id="mesa" data-bg="#f0b429" data-fg="#1d130e">
+  <div class="mesa-head">
+    <p class="eyebrow mono">Capítulo 05</p>
+    <h2 class="display">La mesa.<br><em>Lánzalas.</em></h2>
+  </div>
+  <div class="table" id="table" aria-label="Mesa con tazas arrastrables">
+    <p class="table-ghost display" aria-hidden="true">arrastra</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" data-bg="#e8502c" data-fg="#1d130e">
+  <h2 class="foot-big display" id="footBig">Sírvete otra.</h2>
+  <button class="up" id="up" data-cursor="Subir">Volver arriba ↑</button>
+  <div class="foot-meta mono">
+    <span>Demo de motion · GSAP 3.15 (ScrollTrigger, SplitText, DrawSVG, Scramble, Draggable, Inertia, MotionPath) + Lenis</span>
+    <span>Tazas 3D: three.js · modelo navideño generado con Meshy AI · el resto, geometría procedural</span>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/DrawSVGPlugin.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="mugs.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<script type="module" src="main.js"></script>
+<a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:9999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body>
+</html>
