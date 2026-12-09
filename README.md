@@ -4,6 +4,7 @@ Demos de diseño web de [Juan Prada](https://irreboy.github.io/Portafolio/). Cad
 
 | Demo | Tipo |
 |---|---|
+| [`sindicato/`](sindicato/) | Rediseño institucional (propuesta) |
 | [`tienda/`](tienda/) | Tienda online con carrito y checkout simulado |
 | [`landing/`](landing/) | Landing page de producto |
 | [`vitrina/`](vitrina/) | Vitrina / catálogo |
