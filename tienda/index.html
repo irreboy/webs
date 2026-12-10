@@ -3,7 +3,7 @@
 <style>
 @font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-full-normal.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:'Fraunces';src:url(fonts/fraunces-latin-full-italic.woff2) format('woff2');font-weight:100 900;font-style:italic;font-display:swap}@font-face{font-family:'Bricolage';src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
 :root{--bg:#f3ecdf;--card:#fbf6ec;--ink:#1c2a22;--g:#22463a;--g2:#173228;--o:#d4602a;--line:#ddd2bc;--m:#6a766d;--serif:'Fraunces',Georgia,serif;--sans:'Bricolage',system-ui,-apple-system,'Segoe UI',sans-serif}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
 a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
 .ann{background:var(--g2);color:#e9dfc8;text-align:center;font-size:.8rem;padding:8px;letter-spacing:.04em}
 header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:22px;padding:14px 5vw;background:#f3ecdfee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -73,6 +73,39 @@ footer{padding:6vh 5vw 14vh;border-top:1px solid var(--line);display:flex;justif
 .sub{background:#16281f;isolation:isolate}.sub::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#122219f2 0%,#122219c8 48%,#12221960 100%),url(img/sub.webp) center 40%/cover}.sub::after{display:none}
 .credit{opacity:.8}.credit a{text-decoration:underline}
 @media(max-width:820px){.stage{min-height:460px}.stage .arch{width:84%}.stage .mini{left:0;top:auto;bottom:-6px;max-width:92%}.stage .orb{display:none}.stage .seal{width:86px}.origen{grid-template-columns:1fr}}
+
+/* ================= CINE ================= */
+.mono{font-family:ui-monospace,'SF Mono','DM Mono',Menlo,monospace;letter-spacing:.06em}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+header{position:fixed;left:0;right:0;top:0;transition:background .5s,color .5s,border-color .5s}
+header.dk{background:#0f0b0899;border-color:#ffffff1a;color:#f3ecdf}header.dk .srch{background:#ffffff12;border-color:#ffffff22}header.dk .srch input{color:#f3ecdf}header.dk .srch input::placeholder{color:#f3ecdf88}header.dk .logo i{color:#f08a55}header.dk .logo svg ellipse{fill:#f08a55}header.dk .cb{background:#d4602a}
+.cine{position:relative;min-height:100svh;background:#0f0b08;color:#f3ecdf;overflow:hidden;display:grid;align-content:end;padding:0 5vw clamp(64px,10vh,96px);isolation:isolate}
+.cbg{position:absolute;inset:-6% 0;z-index:-2}.cbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(1.15) saturate(1.15);animation:kb 24s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-1.5%)}}
+.cvg{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 20% 100%,#0f0b08f2 0%,#0f0b08b0 40%,#0f0b0840 100%),linear-gradient(180deg,#0f0b08cc 0%,transparent 28%)}
+.cmeta{position:absolute;left:5vw;right:5vw;top:92px;display:flex;justify-content:space-between;font-size:.7rem;text-transform:uppercase;color:#f3ecdfb0}
+.ctitle{font:300 clamp(3.2rem,9.6vw,10.5rem)/.9 var(--serif);letter-spacing:-.038em;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;margin:0 0 28px;max-width:11ch}.ctitle .cl{display:block}.ctitle em{font-style:italic;font-weight:300;color:#f08a55}
+.cfoot{display:flex;gap:30px;align-items:end;justify-content:space-between;flex-wrap:wrap;max-width:min(920px,100%)}.csub{max-width:40ch;color:#f3ecdfc4;font-size:1.05rem}
+.ccta{display:flex;gap:12px;flex-wrap:wrap}.btn.amb{background:#d4602a;color:#fff}.btn.amb:hover{background:#f3ecdf;color:#d4602a}.btn.gh{background:none;border:1px solid #f3ecdf55;color:#f3ecdf}.btn.gh:hover{background:#f3ecdf;color:#0f0b08}
+.tele{position:absolute;right:5vw;top:150px;width:min(300px,38vw);background:#0f0b08b8;border:1px solid #ffffff22;border-radius:14px;padding:14px 16px;backdrop-filter:blur(10px);font-size:.7rem;color:#f3ecdfb0}.th{display:flex;gap:8px;align-items:center;letter-spacing:.1em}.th i{width:7px;height:7px;border-radius:50%;background:#ff5a3c;animation:p2 1.2s infinite}@keyframes p2{50%{opacity:.25}}
+.tt{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}.tt b{font:300 3.4rem/1 var(--serif);color:#fff;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.tele svg{width:100%;height:40px;display:block}.tr{display:flex;justify-content:space-between;margin-top:6px}.tr b{color:#fff;font-weight:500}
+.mini{position:absolute;right:5vw;bottom:clamp(64px,10vh,96px);display:flex;gap:12px;align-items:center;background:#f3ecdff2;color:#1c2a22;border-radius:18px;padding:10px 12px;box-shadow:0 24px 50px #0008;max-width:340px}.mini img{width:56px;height:56px;border-radius:12px;object-fit:cover}.mini small{display:block;font-size:.68rem;color:#6a766d}.mini b{display:block;font:600 1.05rem var(--serif);line-height:1.1}.mini span{font-size:.85rem;font-weight:700}
+.scue{position:absolute;left:50%;bottom:14px;translate:-50% 0;display:flex;gap:10px;align-items:center;font-size:.64rem;text-transform:uppercase;color:#f3ecdf90}.scue i{width:1px;height:26px;background:linear-gradient(#f3ecdf,transparent);animation:sc 1.8s cubic-bezier(.7,0,.3,1) infinite;transform-origin:top}@keyframes sc{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* ---- tueste ---- */
+.roast{position:relative;height:620vh;background:#0e1a14;color:#f3ecdf;overflow-x:clip}
+.rs{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0 0 0 5vw;align-items:center}
+.rl{position:relative;z-index:3;display:grid;gap:10px;align-content:center;padding-top:60px;padding-right:2vw}.rk{font-size:.7rem;text-transform:uppercase;color:#f3ecdf99}
+.rtemp{display:flex;align-items:flex-start;gap:6px;line-height:.82;margin-top:6px}.rtemp b{font:300 clamp(6rem,18vw,17rem)/.8 var(--serif);letter-spacing:-.06em;font-variant-numeric:tabular-nums;color:#fff;font-variation-settings:"opsz" 144,"SOFT" 0}.rtemp span{font:300 clamp(1.6rem,3.4vw,3.4rem) var(--serif);color:#f08a55;margin-top:.5em}
+.rtime{font-size:.78rem;color:#f3ecdf99}.rph{font:400 clamp(2rem,4.4vw,4rem)/1 var(--serif);letter-spacing:-.03em;margin:14px 0 0;color:#f08a55;font-style:italic}.rpp{max-width:38ch;color:#f3ecdfc4;min-height:4.6em}
+.rrail{display:flex;gap:8px;margin-top:18px}.rrail i{flex:1;max-width:96px;font-style:normal;font:500 .6rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#f3ecdf70;padding-top:12px;position:relative;transition:color .4s}.rrail i::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:#ffffff22}.rrail i::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:#f08a55;transform:scaleX(var(--f,0));transform-origin:0 50%}.rrail i.on{color:#f08a55}
+.rr{position:relative;height:100%}.rph-stack{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#000;box-shadow:-40px 0 80px #0009}.rph-stack::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,transparent 28%),linear-gradient(0deg,#000d 0%,transparent 48%);pointer-events:none;z-index:2}
+.rph-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.08);will-change:transform}
+.chart{position:absolute;left:clamp(16px,3vw,48px);right:clamp(16px,3vw,48px);bottom:clamp(36px,6vh,64px);z-index:3;margin:0;background:#0f0b08b0;border:1px solid #ffffff22;border-radius:16px;padding:12px 14px 6px;backdrop-filter:blur(12px)}.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:ui-monospace,monospace}
+.rfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}.rflash{position:absolute;inset:0;background:#ffd9a8;opacity:0;pointer-events:none;z-index:7;mix-blend-mode:screen}
+.rhint{position:absolute;left:50%;bottom:14px;translate:-50% 0;font-size:.64rem;text-transform:uppercase;color:#f3ecdf80;z-index:4;transition:opacity .5s}
+.shopw{position:relative;z-index:5;background:var(--bg);border-radius:34px 34px 0 0;margin-top:-34px;box-shadow:0 -30px 60px #0008}
+@media(max-width:820px){.cmeta{top:78px;flex-direction:column;gap:2px}.tele{position:relative;top:auto;right:auto;width:100%;margin:0 0 22px;order:-1}.mini{position:relative;right:auto;bottom:auto;margin-top:22px;max-width:100%}.cine{padding-top:140px}.cfoot{gap:16px}.ctitle{margin-bottom:20px}.scue{display:none}
+ .rs{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:70px 0 0;gap:0;align-content:start}.rl{padding:0 5vw 10px}.rl{gap:2px}.rtemp b{font-size:5.6rem}.rtemp span{font-size:1.5rem}.rph{font-size:1.8rem;margin-top:4px}.rpp{font-size:.88rem;min-height:3.4em}.rr{height:100%}.rph-stack::after{background:linear-gradient(0deg,#000e 0%,transparent 60%)}.chart{left:12px;right:12px;bottom:46px}.rrail{display:none}}
+@media(prefers-reduced-motion:reduce){.cbg img,.scue i{animation:none}.roast{height:auto}.rs{position:relative;height:auto;min-height:100svh}}
 @media(max-width:820px){.hero,.sub,.box{grid-template-columns:1fr}.how{grid-template-columns:1fr}header nav,.srch{display:none}.box .pv{min-height:240px}.stage{max-width:340px;margin:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -80,20 +113,29 @@ footer{padding:6vh 5vw 14vh;border-top:1px solid var(--line);display:flex;justif
 <header><a class="logo" href="#"><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="11" ry="14" fill="#22463a" transform="rotate(30 15 15)"/><path d="M10 6c6 4 6 14 10 18" stroke="#f3ecdf" stroke-width="2" fill="none" transform="rotate(0 15 15)"/></svg>Tostaduría <i>Norte</i></a>
 <nav><a href="#tienda">Cafés</a><a href="#como">Cómo funciona</a><a href="#suscripcion">Suscripción</a></nav>
 <div class="hr"><label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Buscar café u origen" aria-label="Buscar"></label><button class="cb" id="cb">Carrito <b id="cn">0</b></button></div></header>
-<section class="hero"><div><h1>Café de origen,<br>tostado <em>esta semana.</em></h1><p>Microlotes de Colombia, Etiopía y Perú tostados por pedido. Elige tu café, cómo lo quieres molido y recíbelo en tres días.</p>
-<div class="cta"><a class="btn" href="#tienda">Ver los cafés →</a><a class="btn g" href="#suscripcion">Suscribirme</a></div>
-<div class="proof"><div><b>4,8★</b>1.200 reseñas</div><div><b>72 h</b>del tueste a tu puerta</div><div><b>100%</b>trazable a la finca</div></div></div>
-<div class="stage"><figure class="arch"><img src="img/hero.webp" alt="Granos de café tostados en primer plano" fetchpriority="high"></figure><figure class="orb"><img src="img/hero2.webp" alt="Espresso cayendo en la taza"></figure><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#d4602a"/><text font-size="11.2" letter-spacing="3.3" fill="#fff" font-weight="700"><textPath href="#cp">TOSTADO CADA LUNES · 72 H A TU PUERTA ·</textPath></text><text x="60" y="66" text-anchor="middle" font-size="24" font-weight="800" fill="#fff" font-family="Fraunces,Georgia,serif">72 h</text></svg><div class="mini"><img src="img/yirga.webp" alt=""><div><small>Más pedido esta semana</small><b>Yirgacheffe</b><span>$17.900</span></div><button class="add" data-add="2">Agregar</button></div></div></section>
-<div class="tick"><div>Huila · Yirgacheffe · Cajamarca · Sierra Nevada · Tarrazú · Huehuetenango · Huila · Yirgacheffe · Cajamarca · Sierra Nevada · Tarrazú · Huehuetenango · </div></div>
+<section class="cine" id="inicio"><div class="cbg"><img src="img/hero.webp" alt="" fetchpriority="high"></div><div class="cvg"></div>
+<div class="cmeta mono"><span>Tostaduría Norte · Santiago</span><span>Envío gratis sobre $40.000</span></div>
+<h1 class="ctitle"><span class="cl">Café de origen,</span><span class="cl">tostado <em>esta semana.</em></span></h1>
+<div class="cfoot"><p class="csub">Microlotes de Colombia, Etiopía y Perú tostados por pedido. Llegan en 72 horas con la fecha de tueste impresa.</p>
+<div class="ccta"><a class="btn amb" href="#tienda">Ver los cafés</a><a class="btn gh" href="#tueste">Ver cómo se tuesta ↓</a></div></div>
+<aside class="tele mono" aria-label="Telemetría de la tostadora"><div class="th"><i></i>TOSTADORA 01 · LOTE HUILA #214</div><div class="tt"><b id="tl">203</b><span>°C grano</span></div><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path id="tg" fill="none" stroke="#f08a55" stroke-width="1.6"/></svg><div class="tr"><span>ROR <b id="tr">7.2</b></span><span>RPM <b>58</b></span><span>Gas <b id="tgs">64%</b></span></div></aside>
+<div class="mini"><img src="img/yirga.webp" alt=""><div><small>Más pedido esta semana</small><b>Yirgacheffe</b><span>$17.900</span></div><button class="add" data-add="2">Agregar</button></div>
+<div class="scue mono"><i></i>Baja: el tueste empieza</div></section>
+<section class="roast" id="tueste"><div class="rs"><canvas class="rfx" aria-hidden="true"></canvas><div class="rflash"></div>
+<div class="rl"><div class="rk mono">Curva de tueste · Lote Huila Washed</div><div class="rtemp"><b id="rt">200</b><span>°C</span></div><div class="rtime mono"><span id="rm">00:00</span> / 11:30</div><h2 id="rph" class="rph">Carga</h2><p id="rpp" class="rpp">La cereza madura se despulpa, se seca y se guarda como grano verde. Hoy entra al tambor.</p><div class="rrail" id="rrail"></div></div>
+<div class="rr"><div class="rph-stack" id="rst"></div><figure class="chart"><svg viewBox="0 0 620 230" id="rch" aria-label="Curva de temperatura del tueste"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f08a55" stop-opacity=".45"/><stop offset="1" stop-color="#f08a55" stop-opacity="0"/></linearGradient><clipPath id="gc"><rect id="gcr" x="0" y="0" width="0" height="230"/></clipPath></defs><g id="gax"></g><g clip-path="url(#gc)"><path id="gar" fill="url(#ga)"/><path id="gln" fill="none" stroke="#f08a55" stroke-width="2.6" stroke-linejoin="round"/></g><line id="gcl" stroke="#ffffff55" stroke-dasharray="3 5"/><text id="gct" fill="#ffd9c2" font-size="11" text-anchor="middle">PRIMER CRACK · 196°</text><circle id="gdt" r="6" fill="#fff"/><circle id="gdr" r="14" fill="none" stroke="#f08a55" stroke-width="1.4" opacity=".7"/></svg></figure></div>
+<div class="rhint mono" id="rh">Sigue bajando ↓</div></div></section>
+<div class="shopw">
 <section id="tienda"><div class="sec"><div class="sh"><div><small>Tostado esta semana</small><h2>Nuestros cafés</h2></div><div class="ctl"><div id="chips" class="ctl"></div><select id="sort" aria-label="Ordenar"><option value="f">Destacados</option><option value="a">Precio: menor a mayor</option><option value="d">Precio: mayor a menor</option><option value="r">Mejor valorados</option></select></div></div></div><div class="grid" id="grid"></div></section>
 <section class="origen" id="origen"><figure><img src="img/origen.webp" alt="Manos recolectando cerezas de café en Colombia" loading="lazy"></figure><div><small>Del origen a tu taza</small><h2>Cada lote tiene finca, altura y nombre.</h2><p>Compramos directo a productores y cooperativas, pagando sobre el precio de mercado. En cada bolsa imprimimos de dónde viene y cuándo se tostó.</p><ul class="fincas"><li><b>Finca La Esperanza</b><span>Pitalito, Huila · 1.750 msnm</span></li><li><b>Cooperativa Aricha</b><span>Yirgacheffe · 2.000 msnm</span></li><li><b>Asociación Valle Alto</b><span>Cajamarca · 1.800 msnm</span></li><li><b>Micromill Santa Teresa</b><span>Tarrazú · 1.900 msnm</span></li></ul></div></section>
 <section id="como" class="how"><div><figure><img src="img/how1.webp" alt="" loading="lazy"></figure><b>1</b><h3>Eliges tu café</h3><p>Origen, tueste y molienda. Cada ficha cuenta sus notas y la finca de donde viene.</p></div><div><figure><img src="img/how2.webp" alt="" loading="lazy"></figure><b>2</b><h3>Lo tostamos al pedido</h3><p>No hay stock envejeciendo en una bodega: tostamos los lunes y despachamos el mismo día.</p></div><div><figure><img src="img/how3.webp" alt="" loading="lazy"></figure><b>3</b><h3>Llega en 72 horas</h3><p>En bolsa con válvula, con la fecha de tueste impresa. Sin sorpresas.</p></div></section>
 <section id="suscripcion" class="sub"><div><h2>Un café nuevo <em>cada mes</em></h2><p>Recibe un origen distinto cada mes con 10% de descuento. Pausa o cancela cuando quieras.</p></div><form class="sf" id="sf"><input type="email" required placeholder="tu@correo.cl" aria-label="Correo"><button class="btn">Suscribirme</button></form></section>
+</div>
 <footer><span>© Tostaduría Norte · marca ficticia para demostración</span><span class="credit">Fotografías: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia Pexels)</span><span>Hecho por <a href="https://github.com/irreboy" style="text-decoration:underline">irreboy</a></span></footer>
 <div class="veil" id="veil"></div><div class="md" id="md"><div class="box" id="box"></div></div>
 <aside class="drawer" id="dr" aria-label="Carrito"><div class="dh"><h3 id="dt">Tu carrito</h3><button class="x" id="cx" aria-label="Cerrar">×</button></div><div class="steps" id="steps"><i class="on"></i><i></i><i></i></div><div class="body" id="bd"></div><div class="df" id="df"></div></aside>
 <div class="toast" id="toast" role="status"></div>
-<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script><script src="../vendor/SplitText.min.js"></script><script src="../vendor/lenis.min.js"></script>
 <script>
 const P=[
 {id:1,n:'Huila Washed',img:'huila',o:'Colombia',p:14900,c:'#22463a',bg:'#eadcc0',r:4.8,rv:312,tag:'Nuevo',t:'Panela, cítrico y almendra',notes:['Panela','Naranja','Almendra'],m:{Acidez:70,Cuerpo:60,Dulzor:80},f:'Finca La Esperanza, Pitalito · 1.750 msnm'},
@@ -118,8 +160,8 @@ function fly(src){const cb=$('#cb');if(!src||!window.gsap||RM)return;const a=src
 function add(id,n,k='',src){const key=id+k;cart[key]=(cart[key]||0)+n;fly(src);save();toast('Agregado al carrito ☕');setTimeout(()=>{$('#cb').classList.add('bump');setTimeout(()=>$('#cb').classList.remove('bump'),300)},RM?0:700)}
 function detail(id){const p=P.find(x=>x.id==id);let g='250 g';$('#box').innerHTML=`<button class="x" id="mx">×</button><div class="pv" style="background:${p.bg}"><img src="img/${p.img}.webp" alt="${p.n}"></div><div class="tx"><div class="stars">${stars(p.r)}<small>${p.r} · ${p.rv} reseñas</small></div><h2>${p.n}</h2><div class="o" style="color:var(--m)">${p.o} · ${p.f}</div><p>${p.t}.</p><div class="meter">${Object.entries(p.m).map(([k,v])=>`<div>${k}<i><s style="width:${v}%"></s></i></div>`).join('')}</div><div><small style="color:var(--m)">Formato</small><div class="sz" id="sz"><button class="on" data-g="250 g">250 g</button><button data-g="500 g">500 g · +$11.000</button></div></div><div><small style="color:var(--m)">Molienda</small><select id="gr" style="margin-top:6px"><option>Grano entero</option><option>Prensa francesa</option><option>Filtro / V60</option><option>Espresso</option></select></div><div class="row" style="margin-top:6px"><span class="price" id="dp" style="font-size:1.5rem">${f(p.p)}</span><button class="btn" id="da">Agregar al carrito</button></div></div>`;
 let ex=0;$('#sz').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('#sz').children].forEach(x=>x.classList.toggle('on',x==b));ex=b.dataset.g=='500 g'?11000:0;g=b.dataset.g;$('#dp').textContent=f(p.p+ex)};
-$('#da').onclick=()=>{add(p.id,1,'|'+g+'|'+$('#gr').value,$('.pv img'));setTimeout(closeMd,RM?0:120)};$('#mx').onclick=closeMd;$('#md').classList.add('on');if(!RM&&window.gsap){gsap.from('.meter s',{width:0,duration:1,stagger:.14,ease:'power3.out',delay:.25});gsap.from('.box .tx>*',{y:16,opacity:0,duration:.5,stagger:.05,ease:'power2.out',delay:.1});gsap.from('.box .pv img',{scale:1.2,duration:1.1,ease:'power3.out'})}}
-const closeMd=()=>$('#md').classList.remove('on');$('#md').onclick=e=>{if(e.target.id=='md')closeMd()};
+$('#da').onclick=()=>{add(p.id,1,'|'+g+'|'+$('#gr').value,$('.pv img'));setTimeout(closeMd,RM?0:120)};$('#mx').onclick=closeMd;$('#md').classList.add('on');window.LN&&LN.stop();if(!RM&&window.gsap){gsap.from('.meter s',{width:0,duration:1,stagger:.14,ease:'power3.out',delay:.25});gsap.from('.box .tx>*',{y:16,opacity:0,duration:.5,stagger:.05,ease:'power2.out',delay:.1});gsap.from('.box .pv img',{scale:1.2,duration:1.1,ease:'power3.out'})}}
+const closeMd=()=>{$('#md').classList.remove('on');window.LN&&LN.start()};$('#md').onclick=e=>{if(e.target.id=='md')closeMd()};
 const unit=k=>{const [id,g]=k.split('|');const p=P.find(x=>x.id==id);return p.p+(g=='500 g'?11000:0)};
 const lbl=k=>{const [,g,m]=k.split('|');return g?`${g} · ${m}`:'250 g'};
 function save(){localStorage.setItem('tn2',JSON.stringify(cart));render()}
@@ -133,17 +175,63 @@ if(step==2){$('#dt').textContent='Pago (simulado)';$('#bd').innerHTML=`<div clas
 if(step==3){$('#dt').textContent='¡Listo!';document.getElementById('steps').style.display='none';$('#bd').innerHTML=`<div class="ok"><div class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h3>Pedido simulado #TN-${Math.floor(1000+Math.random()*9000)}</h3><p>Lo tostaremos el lunes y llegará en 72 horas.<br>Es una demostración, no se realizó ningún cobro.</p></div>`;$('#df').innerHTML=`<button class="btn" id="fin">Seguir comprando</button>`}}
 $('#bd').onclick=e=>{const m=e.target.dataset.m,p=e.target.dataset.p;if(m){cart[m]--;if(cart[m]<=0)delete cart[m];save()}if(p){cart[p]++;save()}if(e.target.id=='go')open(0)};
 $('#df').onclick=e=>{const id=e.target.id;if(id=='nx'){if(step==1&&!($('#f1').value&&$('#f2').value&&$('#f3').value)){return toast('Completa nombre, correo y dirección')}step++;if(step==3){cart={};localStorage.removeItem('tn2')}render();if(step==3)$('#cn').textContent=0}if(id=='bk'){step--;render()}if(id=='fin'){open(0);step=0;document.getElementById('steps').style.display='';render()}};
-function open(v){$('#dr').classList.toggle('open',v);$('#veil').classList.toggle('on',v)}
+function open(v){window.LN&&(v?LN.stop():LN.start());$('#dr').classList.toggle('open',v);$('#veil').classList.toggle('on',v)}
 $('#cb').onclick=()=>{if(step==3){step=0;document.getElementById('steps').style.display=''}render();open(1)};$('#cx').onclick=$('#veil').onclick=()=>open(0);
 addEventListener('keydown',e=>{if(e.key=='Escape'){open(0);closeMd()}});
 $('#sf').onsubmit=e=>{e.preventDefault();toast('¡Gracias! Te escribiremos pronto (demo)');e.target.reset()};
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
 document.addEventListener('click',e=>{const a=e.target.closest('.mini [data-add]');if(a)add(+a.dataset.add,1,'',a.closest('.mini').querySelector('img'))});
-/* hero: los granos caen y se acomodan en el fondo del arco */
-(function(){if(RM||!window.gsap)return;const st=document.querySelector('.stage'),arch=document.querySelector('.arch');if(!st||innerWidth<820)return;const cols=['#5a3a1f','#7a4e28','#3f2a17','#6b4423'];const mk=(c,i)=>{const e=document.createElement('i');e.className='gb';e.innerHTML=`<svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="10" ry="13" fill="${c}"/><path d="M10 6c6 4 6 14 10 18" stroke="#d9bf8c" stroke-width="1.6" fill="none"/></svg>`;st.append(e);return e};
-const W=st.clientWidth,H=st.clientHeight,aw=arch.clientWidth,ax=W-aw;const n=26,els=[];for(let i=0;i<n;i++)els.push(mk(cols[i%4],i));
-els.forEach((e,i)=>{const row=Math.floor(i/9),x=ax+aw*(.12+((i%9)+(row%2?.5:0))/9.6*.76),yEnd=H-30-row*22-Math.random()*6,sz=24+Math.random()*10;gsap.set(e,{position:'absolute',left:x,top:0,width:sz,height:sz,zIndex:4,pointerEvents:'none',rotation:Math.random()*360,y:-H*.4,opacity:0});
- const d=1.3+Math.random()*.8;gsap.to(e,{opacity:1,duration:.2,delay:1.5+i*.07});gsap.to(e,{y:yEnd,rotation:'+='+(120+Math.random()*180),duration:d,delay:1.5+i*.07,ease:'bounce.out'})});
-st.querySelectorAll('.gb').forEach(g=>g.style.filter='drop-shadow(0 4px 4px #0006)')})();
+/* ================= CINE: hero + curva de tueste ================= */
+(function(){
+ const hd=document.querySelector('header');
+ const ph=[['Carga','La cereza madura se despulpa, se seca y se guarda como grano verde. Hoy entra al tambor a 200 °C.','how1'],
+  ['Secado','El grano frío baja el tambor a 88 °C y empieza a perder agua. Es la etapa más lenta y la que decide el cuerpo.','how2'],
+  ['Maillard','Entre 150 y 180 °C los azúcares y aminoácidos se transforman: aparecen el caramelo, la panela y el color café.','sub'],
+  ['Primer crack','A 196 °C el grano se expande y estalla. Desde aquí cada segundo cambia el perfil: lo cortamos justo para dejar la acidez viva.','hero'],
+  ['En tu taza','Enfriamos en 4 minutos, dejamos reposar y lo despachamos el mismo lunes. Esto es lo que llega a tu casa.','huila']];
+ const KP=[[0,200],[1.2,88],[4,140],[7,178],[9,196],[10.2,205],[11.5,211]],TT=11.5,CR=9/TT;
+ const ease=k=>k*k*(3-2*k);const temp=t=>{for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const a=KP[i-1],b=KP[i],k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*ease(k)}}return KP[KP.length-1][1]};
+ const stageAt=p=>p<.12?0:p<.32?1:p<.72?2:p<.9?3:4;
+ /* ---- header oscuro sobre hero + tueste ---- */
+ ScrollTrigger.create({trigger:'.cine',start:'top top',endTrigger:'.roast',end:'bottom 90px',onToggle:s=>hd.classList.toggle('dk',s.isActive)});hd.classList.add('dk');
+ /* ---- smooth scroll ---- */
+ if(!RM){window.LN=new Lenis({lerp:.085,wheelMultiplier:.95});LN.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>LN.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.getAttribute('href')=='#')return;const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();LN.scrollTo(t,{offset:a.getAttribute('href')=='#tueste'?0:-60,duration:1.6,easing:x=>1-Math.pow(1-x,4)})}})}
+ /* ---- telemetría viva del hero ---- */
+ const tl=document.getElementById('tl'),tr=document.getElementById('tr'),tg=document.getElementById('tg'),tgs=document.getElementById('tgs'),hist=Array.from({length:40},(_,i)=>196+Math.sin(i/4)*4);let tt0=0;
+ const tick=()=>{tt0+=.35;const v=203+Math.sin(tt0)*3.2+Math.sin(tt0*2.7)*1.2;hist.push(v);hist.shift();tl.textContent=v.toFixed(1);tr.textContent=(7.2+Math.sin(tt0*.7)*.9).toFixed(1);tgs.textContent=Math.round(64+Math.sin(tt0*.5)*5)+'%';
+  tg.setAttribute('d',hist.map((h,i)=>(i?'L':'M')+(i*200/39).toFixed(1)+' '+(40-(h-190)/24*36).toFixed(1)).join(''))};tick();if(!RM)setInterval(tick,450);
+ /* ---- entrada del hero ---- */
+ if(!RM){const sp=SplitText.create('.ctitle .cl',{type:'lines',mask:'lines'});
+  gsap.timeline({defaults:{ease:'expo.out'}}).from('.cbg',{scale:1.25,duration:2.2,ease:'power3.out'},0).from(sp.lines,{yPercent:118,duration:1.5,stagger:.16},.25).from('.cmeta>*,.csub,.ccta,.tele,.mini',{y:22,opacity:0,duration:1,stagger:.09},.9).from('.scue',{opacity:0,duration:1},1.8);
+  gsap.to('.cbg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.cine',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.ctitle,.cfoot',{y:-90,opacity:.15,ease:'none',scrollTrigger:{trigger:'.cine',start:'20% top',end:'bottom top',scrub:true}})}
+ /* ---- escena de tueste ---- */
+ const roast=document.querySelector('.roast'),st=document.getElementById('rst'),rail=document.getElementById('rrail'),W=620,H=230,PL=36,PR=14,PT=14,PB=26;
+ const X=t=>PL+t/TT*(W-PL-PR),Y=v=>H-PB-(v-60)/(230-60)*(H-PB-PT);
+ st.innerHTML=ph.map((x,i)=>`<img src="img/${x[2]}.webp" alt="${x[0]}" style="${i?'clip-path:inset(100% 0 0 0)':''}" ${i>1?'loading="lazy"':''}>`).join('');
+ rail.innerHTML=ph.map(x=>`<i>${x[0]}</i>`).join('');
+ const imgs=[...st.children],bars=[...rail.children];
+ const pts=Array.from({length:161},(_,i)=>[X(i/160*TT),Y(temp(i/160*TT))]);const d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
+ document.getElementById('gln').setAttribute('d',d);document.getElementById('gar').setAttribute('d',d+`L${X(TT)} ${H-PB}L${X(0)} ${H-PB}Z`);
+ let ax='';[60,100,140,180,220].forEach(v=>ax+=`<line x1="${PL}" x2="${W-PR}" y1="${Y(v)}" y2="${Y(v)}" stroke="#ffffff14"/><text x="${PL-6}" y="${Y(v)+4}" fill="#f3ecdf88" font-size="10" text-anchor="end">${v}°</text>`);
+ [0,2,4,6,8,10].forEach(m=>ax+=`<text x="${X(m)}" y="${H-8}" fill="#f3ecdf88" font-size="10" text-anchor="middle">${m}'</text>`);document.getElementById('gax').innerHTML=ax;
+ const gcl=document.getElementById('gcl');gcl.setAttribute('x1',X(9));gcl.setAttribute('x2',X(9));gcl.setAttribute('y1',PT+8);gcl.setAttribute('y2',H-PB);const gct=document.getElementById('gct');gct.setAttribute('x',X(9)-4);gct.setAttribute('y',PT+2);
+ const gdt=document.getElementById('gdt'),gdr=document.getElementById('gdr'),gcr=document.getElementById('gcr'),rt=document.getElementById('rt'),rm=document.getElementById('rm'),rph=document.getElementById('rph'),rpp=document.getElementById('rpp'),rh=document.getElementById('rh'),fx=document.querySelector('.rfx'),fl=document.querySelector('.rflash'),rs=document.querySelector('.rs');
+ const cx=fx.getContext('2d');let parts=[],cur=-1,cracked=false;
+ const burst=()=>{const r=st.getBoundingClientRect(),o=rs.getBoundingClientRect(),x0=r.left-o.left+r.width/2,y0=r.top-o.top+r.height*.55;parts=Array.from({length:70},()=>{const a=Math.random()*Math.PI*2,v=3+Math.random()*9;return{x:x0,y:y0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,l:1,s:2+Math.random()*4,c:['#f08a55','#ffd9a8','#8a5a2b','#fff'][Math.floor(Math.random()*4)]}});
+  if(!RM){gsap.fromTo(fl,{opacity:.85},{opacity:0,duration:.9,ease:'power2.out'});gsap.fromTo(rs,{x:-9,y:5},{x:0,y:0,duration:.7,ease:'elastic.out(1.4,.25)'});gsap.fromTo('#rt',{scale:1.14},{scale:1,duration:.8,ease:'expo.out'})}};
+ const loopFx=()=>{requestAnimationFrame(loopFx);if(!parts.length)return;const w=fx.clientWidth,h=fx.clientHeight;if(fx.width!=w){fx.width=w;fx.height=h}cx.clearRect(0,0,w,h);parts=parts.filter(q=>q.l>0);parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.28;q.vx*=.985;q.l-=.018;cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=q.c;cx.beginPath();cx.ellipse(q.x,q.y,q.s,q.s*1.3,q.x,0,6.3);cx.fill()})};loopFx();
+ const c0=[14,26,20],c1=[26,17,11],c2=[16,11,8];const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
+ const setStage=i=>{if(i==cur)return;const up=i>cur;cur=i;imgs.forEach((im,k)=>{gsap.to(im,{clipPath:k<=i?'inset(0% 0 0 0)':'inset(100% 0 0 0)',duration:.9,ease:'power4.inOut',overwrite:true})});
+  gsap.timeline().to([rph,rpp],{y:-16,opacity:0,duration:.18,ease:'power2.in'}).add(()=>{rph.textContent=ph[i][0];rpp.textContent=ph[i][1]}).fromTo([rph,rpp],{y:18,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:'expo.out'})};
+ const upd=p=>{const t=p*TT,v=temp(t),pi=Math.min(160,Math.floor(p*160)),q=pts[pi];rt.textContent=Math.round(v);const sec=Math.floor(t*60);rm.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  gcr.setAttribute('width',q[0]+1);gdt.setAttribute('cx',q[0]);gdt.setAttribute('cy',q[1]);gdr.setAttribute('cx',q[0]);gdr.setAttribute('cy',q[1]);
+  const i=stageAt(p);setStage(i);const bounds=[0,.12,.32,.72,.9,1];bars.forEach((b,k)=>{b.classList.toggle('on',k==i);b.style.setProperty('--f',Math.max(0,Math.min(1,(p-bounds[k])/(bounds[k+1]-bounds[k]))))});imgs[i].style.transform=`scale(${1.14-.12*Math.max(0,Math.min(1,(p-bounds[i])/(bounds[i+1]-bounds[i])))})`;
+  if(p>=CR&&!cracked){cracked=true;burst()}if(p<CR-.03)cracked=false;
+  const bg=p<.5?mix(c0,c1,p/.5):mix(c1,c2,(p-.5)/.5);roast.style.background=`rgb(${bg})`;rh.style.opacity=p>.03&&p<.97?0:1;rh.textContent=p>=.97?'Sigue: la tienda ↓':'Sigue bajando ↓'};
+ if(RM){upd(.8)}else{ScrollTrigger.create({trigger:roast,start:'top top',end:'bottom bottom',scrub:.35,onUpdate:s=>upd(s.progress)});upd(0);gsap.to(gdr,{attr:{r:20},opacity:0,repeat:-1,duration:1.5,ease:'power2.out',transformOrigin:'50% 50%'})}
+ if(RM){imgs.forEach((im,k)=>im.style.clipPath=k<=3?'inset(0)':'inset(100% 0 0 0)')}
+})();
 draw();render();
 </script><a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body></html>
