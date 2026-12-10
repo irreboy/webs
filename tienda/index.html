@@ -80,7 +80,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 header{position:fixed;left:0;right:0;top:0;transition:background .5s,color .5s,border-color .5s}
 header.dk{background:#0f0b0899;border-color:#ffffff1a;color:#f3ecdf}header.dk .srch{background:#ffffff12;border-color:#ffffff22}header.dk .srch input{color:#f3ecdf}header.dk .srch input::placeholder{color:#f3ecdf88}header.dk .logo i{color:#f08a55}header.dk .logo svg ellipse{fill:#f08a55}header.dk .cb{background:#d4602a}
 .cine{position:relative;min-height:100svh;background:#0f0b08;color:#f3ecdf;overflow:hidden;display:grid;align-content:end;padding:0 5vw clamp(64px,10vh,96px);isolation:isolate}
-.cbg{position:absolute;inset:-6% 0;z-index:-2}.cbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.52) contrast(1.15) saturate(1.15);animation:kb 24s ease-in-out infinite alternate}@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-1.5%)}}
+.cbg{position:absolute;inset:-6% 0;z-index:-2}.cbg video,.cbg img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) contrast(1.12) saturate(1.1)}@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateX(-1.5%)}}
 .cvg{position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 90% at 20% 100%,#0f0b08f2 0%,#0f0b08b0 40%,#0f0b0840 100%),linear-gradient(180deg,#0f0b08cc 0%,transparent 28%)}
 .cmeta{position:absolute;left:5vw;right:5vw;top:92px;display:flex;justify-content:space-between;font-size:.7rem;text-transform:uppercase;color:#f3ecdfb0}
 .ctitle{font:300 clamp(3.2rem,9.6vw,10.5rem)/.9 var(--serif);letter-spacing:-.038em;font-variation-settings:"opsz" 144,"SOFT" 0,"WONK" 1;margin:0 0 28px;max-width:11ch}.ctitle .cl{display:block}.ctitle em{font-style:italic;font-weight:300;color:#f08a55}
@@ -98,7 +98,7 @@ header.dk{background:#0f0b0899;border-color:#ffffff1a;color:#f3ecdf}header.dk .s
 .rtime{font-size:.78rem;color:#f3ecdf99}.rph{font:400 clamp(2rem,4.4vw,4rem)/1 var(--serif);letter-spacing:-.03em;margin:14px 0 0;color:#f08a55;font-style:italic}.rpp{max-width:38ch;color:#f3ecdfc4;min-height:4.6em}
 .rrail{display:flex;gap:8px;margin-top:18px}.rrail i{flex:1;max-width:96px;font-style:normal;font:500 .6rem ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#f3ecdf70;padding-top:12px;position:relative;transition:color .4s}.rrail i::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:#ffffff22}.rrail i::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:#f08a55;transform:scaleX(var(--f,0));transform-origin:0 50%}.rrail i.on{color:#f08a55}
 .rr{position:relative;height:100%}.rph-stack{position:absolute;inset:0;border-radius:0;overflow:hidden;background:#000;box-shadow:-40px 0 80px #0009}.rph-stack::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0009 0%,transparent 28%),linear-gradient(0deg,#000d 0%,transparent 48%);pointer-events:none;z-index:2}
-.rph-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.08);will-change:transform}
+.rph-stack video,.rph-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.1) contrast(1.08);will-change:transform}
 .chart{position:absolute;left:clamp(16px,3vw,48px);right:clamp(16px,3vw,48px);bottom:clamp(36px,6vh,64px);z-index:3;margin:0;background:#0f0b08b0;border:1px solid #ffffff22;border-radius:16px;padding:12px 14px 6px;backdrop-filter:blur(12px)}.chart svg{width:100%;height:auto;display:block;overflow:visible}.chart text{font-family:ui-monospace,monospace}
 .rfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}.rflash{position:absolute;inset:0;background:#ffd9a8;opacity:0;pointer-events:none;z-index:7;mix-blend-mode:screen}
 .rhint{position:absolute;left:50%;bottom:14px;translate:-50% 0;font-size:.64rem;text-transform:uppercase;color:#f3ecdf80;z-index:4;transition:opacity .5s}
@@ -113,7 +113,7 @@ header.dk{background:#0f0b0899;border-color:#ffffff1a;color:#f3ecdf}header.dk .s
 <header><a class="logo" href="#"><svg viewBox="0 0 30 30"><ellipse cx="15" cy="15" rx="11" ry="14" fill="#22463a" transform="rotate(30 15 15)"/><path d="M10 6c6 4 6 14 10 18" stroke="#f3ecdf" stroke-width="2" fill="none" transform="rotate(0 15 15)"/></svg>Tostaduría <i>Norte</i></a>
 <nav><a href="#tienda">Cafés</a><a href="#como">Cómo funciona</a><a href="#suscripcion">Suscripción</a></nav>
 <div class="hr"><label class="srch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Buscar café u origen" aria-label="Buscar"></label><button class="cb" id="cb">Carrito <b id="cn">0</b></button></div></header>
-<section class="cine" id="inicio"><div class="cbg"><img src="img/hero.webp" alt="" fetchpriority="high"></div><div class="cvg"></div>
+<section class="cine" id="inicio"><div class="cbg"><video autoplay muted loop playsinline preload="auto" poster="vid/hero.jpg"><source src="vid/hero.mp4" type="video/mp4"></video></div><div class="cvg"></div>
 <div class="cmeta mono"><span>Tostaduría Norte · Santiago</span><span>Envío gratis sobre $40.000</span></div>
 <h1 class="ctitle"><span class="cl">Café de origen,</span><span class="cl">tostado <em>esta semana.</em></span></h1>
 <div class="cfoot"><p class="csub">Microlotes de Colombia, Etiopía y Perú tostados por pedido. Llegan en 72 horas con la fecha de tueste impresa.</p>
@@ -131,7 +131,7 @@ header.dk{background:#0f0b0899;border-color:#ffffff1a;color:#f3ecdf}header.dk .s
 <section id="como" class="how"><div><figure><img src="img/how1.webp" alt="" loading="lazy"></figure><b>1</b><h3>Eliges tu café</h3><p>Origen, tueste y molienda. Cada ficha cuenta sus notas y la finca de donde viene.</p></div><div><figure><img src="img/how2.webp" alt="" loading="lazy"></figure><b>2</b><h3>Lo tostamos al pedido</h3><p>No hay stock envejeciendo en una bodega: tostamos los lunes y despachamos el mismo día.</p></div><div><figure><img src="img/how3.webp" alt="" loading="lazy"></figure><b>3</b><h3>Llega en 72 horas</h3><p>En bolsa con válvula, con la fecha de tueste impresa. Sin sorpresas.</p></div></section>
 <section id="suscripcion" class="sub"><div><h2>Un café nuevo <em>cada mes</em></h2><p>Recibe un origen distinto cada mes con 10% de descuento. Pausa o cancela cuando quieras.</p></div><form class="sf" id="sf"><input type="email" required placeholder="tu@correo.cl" aria-label="Correo"><button class="btn">Suscribirme</button></form></section>
 </div>
-<footer><span>© Tostaduría Norte · marca ficticia para demostración</span><span class="credit">Fotografías: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> (licencia Pexels)</span><span>Hecho por <a href="https://github.com/irreboy" style="text-decoration:underline">irreboy</a></span></footer>
+<footer><span>© Tostaduría Norte · marca ficticia para demostración</span><span class="credit">Fotografías: <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> · Vídeos: <a href="https://mixkit.co/" target="_blank" rel="noopener">Mixkit</a></span><span>Hecho por <a href="https://github.com/irreboy" style="text-decoration:underline">irreboy</a></span></footer>
 <div class="veil" id="veil"></div><div class="md" id="md"><div class="box" id="box"></div></div>
 <aside class="drawer" id="dr" aria-label="Carrito"><div class="dh"><h3 id="dt">Tu carrito</h3><button class="x" id="cx" aria-label="Cerrar">×</button></div><div class="steps" id="steps"><i class="on"></i><i></i><i></i></div><div class="body" id="bd"></div><div class="df" id="df"></div></aside>
 <div class="toast" id="toast" role="status"></div>
@@ -185,10 +185,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('.mini [data-add]
 (function(){
  const hd=document.querySelector('header');
  const ph=[['Carga','La cereza madura se despulpa, se seca y se guarda como grano verde. Hoy entra al tambor a 200 °C.','how1'],
-  ['Secado','El grano frío baja el tambor a 88 °C y empieza a perder agua. Es la etapa más lenta y la que decide el cuerpo.','how2'],
-  ['Maillard','Entre 150 y 180 °C los azúcares y aminoácidos se transforman: aparecen el caramelo, la panela y el color café.','sub'],
-  ['Primer crack','A 196 °C el grano se expande y estalla. Desde aquí cada segundo cambia el perfil: lo cortamos justo para dejar la acidez viva.','hero'],
-  ['En tu taza','Enfriamos en 4 minutos, dejamos reposar y lo despachamos el mismo lunes. Esto es lo que llega a tu casa.','huila']];
+  ['Secado','El grano frío baja el tambor a 88 °C y empieza a perder agua. Es la etapa más lenta y la que decide el cuerpo.','secado','v'],
+  ['Maillard','Entre 150 y 180 °C los azúcares y aminoácidos se transforman: aparecen el caramelo, la panela y el color café.','maillard','v'],
+  ['Primer crack','A 196 °C el grano se expande y estalla. Desde aquí cada segundo cambia el perfil: lo cortamos justo para dejar la acidez viva.','crack','v'],
+  ['En tu taza','Enfriamos en 4 minutos, dejamos reposar y lo despachamos el mismo lunes. Esto es lo que llega a tu casa.','taza','v']];
  const KP=[[0,200],[1.2,88],[4,140],[7,178],[9,196],[10.2,205],[11.5,211]],TT=11.5,CR=9/TT;
  const ease=k=>k*k*(3-2*k);const temp=t=>{for(let i=1;i<KP.length;i++){if(t<=KP[i][0]){const a=KP[i-1],b=KP[i],k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*ease(k)}}return KP[KP.length-1][1]};
  const stageAt=p=>p<.12?0:p<.32?1:p<.72?2:p<.9?3:4;
@@ -209,7 +209,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('.mini [data-add]
  /* ---- escena de tueste ---- */
  const roast=document.querySelector('.roast'),st=document.getElementById('rst'),rail=document.getElementById('rrail'),W=620,H=230,PL=36,PR=14,PT=14,PB=26;
  const X=t=>PL+t/TT*(W-PL-PR),Y=v=>H-PB-(v-60)/(230-60)*(H-PB-PT);
- st.innerHTML=ph.map((x,i)=>`<img src="img/${x[2]}.webp" alt="${x[0]}" style="${i?'clip-path:inset(100% 0 0 0)':''}" ${i>1?'loading="lazy"':''}>`).join('');
+ st.innerHTML=ph.map((x,i)=>x[3]?`<video muted loop playsinline preload="none" poster="vid/${x[2]}.jpg" data-src="vid/${x[2]}.mp4" aria-label="${x[0]}" style="clip-path:inset(100% 0 0 0)"></video>`:`<img src="img/${x[2]}.webp" alt="${x[0]}" style="${i?'clip-path:inset(100% 0 0 0)':''}">`).join('');
  rail.innerHTML=ph.map(x=>`<i>${x[0]}</i>`).join('');
  const imgs=[...st.children],bars=[...rail.children];
  const pts=Array.from({length:161},(_,i)=>[X(i/160*TT),Y(temp(i/160*TT))]);const d='M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
@@ -223,15 +223,16 @@ document.addEventListener('click',e=>{const a=e.target.closest('.mini [data-add]
   if(!RM){gsap.fromTo(fl,{opacity:.85},{opacity:0,duration:.9,ease:'power2.out'});gsap.fromTo(rs,{x:-9,y:5},{x:0,y:0,duration:.7,ease:'elastic.out(1.4,.25)'});gsap.fromTo('#rt',{scale:1.14},{scale:1,duration:.8,ease:'expo.out'})}};
  const loopFx=()=>{requestAnimationFrame(loopFx);if(!parts.length)return;const w=fx.clientWidth,h=fx.clientHeight;if(fx.width!=w){fx.width=w;fx.height=h}cx.clearRect(0,0,w,h);parts=parts.filter(q=>q.l>0);parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.28;q.vx*=.985;q.l-=.018;cx.globalAlpha=Math.max(0,q.l);cx.fillStyle=q.c;cx.beginPath();cx.ellipse(q.x,q.y,q.s,q.s*1.3,q.x,0,6.3);cx.fill()})};loopFx();
  const c0=[14,26,20],c1=[26,17,11],c2=[16,11,8];const mix=(a,b,k)=>a.map((v,i)=>Math.round(v+(b[i]-v)*k));
- const setStage=i=>{if(i==cur)return;const up=i>cur;cur=i;imgs.forEach((im,k)=>{gsap.to(im,{clipPath:k<=i?'inset(0% 0 0 0)':'inset(100% 0 0 0)',duration:.9,ease:'power4.inOut',overwrite:true})});
+ const setStage=i=>{if(i==cur)return;const up=i>cur;cur=i;imgs.forEach((m,k)=>{if(m.tagName=='VIDEO'){if(k==i){if(!m.src&&m.dataset.src)m.src=m.dataset.src;m.currentTime=0;if(!RM)m.play().catch(()=>{})}else setTimeout(()=>m.pause(),950)}});imgs.forEach((im,k)=>{gsap.to(im,{clipPath:k<=i?'inset(0% 0 0 0)':'inset(100% 0 0 0)',duration:.9,ease:'power4.inOut',overwrite:true})});
   gsap.timeline().to([rph,rpp],{y:-16,opacity:0,duration:.18,ease:'power2.in'}).add(()=>{rph.textContent=ph[i][0];rpp.textContent=ph[i][1]}).fromTo([rph,rpp],{y:18,opacity:0},{y:0,opacity:1,duration:.55,stagger:.07,ease:'expo.out'})};
  const upd=p=>{const t=p*TT,v=temp(t),pi=Math.min(160,Math.floor(p*160)),q=pts[pi];rt.textContent=Math.round(v);const sec=Math.floor(t*60);rm.textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
   gcr.setAttribute('width',q[0]+1);gdt.setAttribute('cx',q[0]);gdt.setAttribute('cy',q[1]);gdr.setAttribute('cx',q[0]);gdr.setAttribute('cy',q[1]);
   const i=stageAt(p);setStage(i);const bounds=[0,.12,.32,.72,.9,1];bars.forEach((b,k)=>{b.classList.toggle('on',k==i);b.style.setProperty('--f',Math.max(0,Math.min(1,(p-bounds[k])/(bounds[k+1]-bounds[k]))))});imgs[i].style.transform=`scale(${1.14-.12*Math.max(0,Math.min(1,(p-bounds[i])/(bounds[i+1]-bounds[i])))})`;
   if(p>=CR&&!cracked){cracked=true;burst()}if(p<CR-.03)cracked=false;
   const bg=p<.5?mix(c0,c1,p/.5):mix(c1,c2,(p-.5)/.5);roast.style.background=`rgb(${bg})`;rh.style.opacity=p>.03&&p<.97?0:1;rh.textContent=p>=.97?'Sigue: la tienda ↓':'Sigue bajando ↓'};
+ if(!RM)ScrollTrigger.create({trigger:roast,start:'top 300%',once:true,onEnter:()=>imgs.forEach(m=>{if(m.tagName=='VIDEO'&&!m.src){m.src=m.dataset.src;m.load()}})});
  if(RM){upd(.8)}else{ScrollTrigger.create({trigger:roast,start:'top top',end:'bottom bottom',scrub:.35,onUpdate:s=>upd(s.progress)});upd(0);gsap.to(gdr,{attr:{r:20},opacity:0,repeat:-1,duration:1.5,ease:'power2.out',transformOrigin:'50% 50%'})}
- if(RM){imgs.forEach((im,k)=>im.style.clipPath=k<=3?'inset(0)':'inset(100% 0 0 0)')}
+ if(RM){imgs.forEach((im,k)=>im.style.clipPath=k<=3?'inset(0)':'inset(100% 0 0 0)');document.querySelectorAll('video').forEach(v=>v.pause())}
 })();
 draw();render();
 </script><a class="vback" href="https://irreboy.github.io/Portafolio/diseno-web.html">← Portafolio · Diseño web</a><style>.vback{position:fixed;left:14px;bottom:14px;z-index:999;font:600 12px/1 system-ui,sans-serif;letter-spacing:.04em;padding:10px 14px;background:#111;color:#fff;border-radius:99px;text-decoration:none;box-shadow:0 6px 24px #0006}.vback:hover{background:#c26fd4}</style></body></html>
